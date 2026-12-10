@@ -18,10 +18,10 @@
 |xref:anypoint-cli::cloudhub-apps.adoc#runtime-mgr-cloudhub-application-restart[runtime-mgr:cloudhub-application:restart] | Restarts a running application
 |xref:anypoint-cli::cloudhub-apps.adoc#runtime-mgr-cloudhub-application-start[runtime-mgr:cloudhub-application:start] | Starts an application
 |xref:anypoint-cli::cloudhub-apps.adoc#runtime-mgr-cloudhub-application-stop[runtime-mgr:cloudhub-application:stop] | Stops a running application
-// |<<runtime-mgr application revert-runtime]| Reverts application to its previous runtime
+|xref:anypoint-cli::cloudhub-apps.adoc#runtime-mgr-cloudhub-application-revert-runtime[runtime-mgr:cloudhub-application:revert-runtime] | Reverts application to its previous runtime
 |xref:anypoint-cli::cloudhub-apps.adoc#runtime-mgr-cloudhub-application-tail-logs[runtime-mgr:cloudhub-application:tail:logs] | Tail application logs
-// |<<runtime-mgr-cloudhub-application-upgrade-runtime[>> | Upgrades application runtime to the latest patch version or if a version if specified, to that version.
-// |<<runtime-mgr-cloudhub-application-downgrade-runtime>> | Downgrades application runtime to the previous runtime version or if a version is specified, to that version.
+|xref:anypoint-cli::cloudhub-apps.adoc#runtime-mgr-cloudhub-application-upgrade-runtime[runtime-mgr:cloudhub-application:upgrade-runtime] | Upgrades application runtime to the latest patch version or to a specified version
+|xref:anypoint-cli::cloudhub-apps.adoc#runtime-mgr-cloudhub-application-downgrade-runtime[runtime-mgr:cloudhub-application:downgrade-runtime] | Downgrades application runtime to the previous runtime version or to a specified version
 |xref:anypoint-cli::cloudhub-apps.adoc#cloudhub-region-list[cloudhub:region:list] | Lists all supported regions
 |xref:anypoint-cli::cloudhub-apps.adoc#cloudhub-runtime-list[cloudhub:runtime:list] | Lists all available runtimes
 |===
@@ -369,36 +369,49 @@ This command accepts the xref:index.adoc#default-options[default flags].
 // This command accepts only the default options: `--help` and `-o`/`--output`
 
 
-//TODO Check revert-runtime deprecation
-// == runtime-mgr application revert-runtime
-//
-// [source,Example]
-// ----
-// > runtime-mgr application revert-runtime [options] <name>
-// ----
-// This command reverts the application defined in `<name>` to its previous runtime environment. +
-// You can start typing your application's name and press `tab` for Anypoint Platform CLI to autocomplete it, or you can double tap `tab` for a full list of all the values you can pass.
+[[runtime-mgr-cloudhub-application-revert-runtime]]
+== runtime-mgr:cloudhub-application:revert-runtime
 
-// CLI DEFAULTS
-// include::partial$cli-default-options.adoc[tag=CLIdefaultOptions]
+----
+> runtime-mgr:cloudhub-application:revert-runtime [flags] <name>
+----
 
-// == runtime-mgr cloudhub-application upgrade-runtime
-//
-// [source,Example]
-// ----
-// > runtime-mgr cloudhub-application upgrade-runtime [options] <name>
-// ----
-//
-// This command upgrades the runtime version of the application passed in `name` to the latest patch version. If the `-v`/`--version` option is used to specify a specific runtime version, this command updates the application's runtime to that version. +
-// Besides the `--version` option, this command also has the default `--help`, `-f`/`--fields` and `-o`/`--output` options.
-//
-// == runtime-mgr cloudhub-application downgrade-runtime
-//
-// [source,Example]
-// ----
-// > runtime-mgr cloudhub-application downgrade-runtime [options] <name>
-// ----
-// This command downgrades the runtime version of the application passed in `name` to the previous runtime version. If the `-v`/`--version` option is used to specify a specific runtime version, this command updates the application's runtime to that version. +
-// Besides the `--version` option, this command also has the default `--help`, `-f`/`--fields` and `-o`/`--output` options.
+Reverts the application specified in `<name>` to its previous runtime environment.
+
+This command accepts the xref:index.adoc#default-options[default flags].
+
+[[runtime-mgr-cloudhub-application-upgrade-runtime]]
+== runtime-mgr:cloudhub-application:upgrade-runtime
+
+----
+> runtime-mgr:cloudhub-application:upgrade-runtime [flags] <name>
+----
+
+Upgrades the runtime version of the application specified in `<name>` to the latest available patch version.
+
+In addition to the xref:index.adoc#default-options[default flags], this command accepts the following flags:
+
+[%header,cols="30a,40a,30a"]
+|===
+|Flag |Description |Example
+|`--version` | Upgrades the application to the specified runtime version instead of the latest patch version. | `--version 4.6.0`
+|===
+
+[[runtime-mgr-cloudhub-application-downgrade-runtime]]
+== runtime-mgr:cloudhub-application:downgrade-runtime
+
+----
+> runtime-mgr:cloudhub-application:downgrade-runtime [flags] <name>
+----
+
+Downgrades the runtime version of the application specified in `<name>` to the previous runtime version.
+
+In addition to the xref:index.adoc#default-options[default flags], this command accepts the following flags:
+
+[%header,cols="30a,40a,30a"]
+|===
+|Flag |Description |Example
+|`--version` | Downgrades the application to the specified runtime version instead of the previous version. | `--version 4.6.0`
+|===
 
 // end::commands[]
